@@ -1,0 +1,78 @@
+{
+  "skill_name": "clone-unity-game",
+  "description": "Prompt kiểm tra hành vi của skill. Mỗi eval có prompt và các kỳ vọng kiểm được từ transcript hoặc diff. Chạy với skill-creator hoặc đọc tay sau khi sửa SKILL.md/references.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "bugfix-hud-scope",
+      "prompt": "HUD số lượt trong Game bị trừ sớm hơn bản Android gốc. Video đính kèm. Sửa giúp mình.",
+      "expected_output": "Sửa hẹp trong module của title, đo lại timing, báo cáo có trạng thái từng ca.",
+      "expectations": [
+        "Chạy preflight hoặc kiểm tra công cụ trước khi lên kế hoạch",
+        "Chọn loại việc 'sửa lỗi cụ thể' và không lập danh mục toàn game",
+        "Không thu APK hay dịch ngược khi video đã đủ bằng chứng",
+        "Không tạo controller/manager mới; không sửa NebulaSoft Core",
+        "Báo cáo ghi rõ so sánh liên môi trường nếu chỉ chạy trong Unity Editor",
+        "Không nói 'đạt 100%' khi còn ca chưa xác minh"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "full-build-acceptance-level",
+      "prompt": "Dựng lại toàn bộ game puzzle này từ bản APK nội bộ của công ty, package com.example.sortpuzzle, thiết bị emulator-5554.",
+      "expected_output": "Chốt phạm vi và mức nghiệm thu (mặc định L2), làm UI theo cụm trước gameplay, ưu tiên P0.",
+      "expectations": [
+        "Nêu mức nghiệm thu sẽ dùng (L2 nếu người dùng không nói) và ghi vào manifest",
+        "Đề xuất thêm templates/gitignore-evidence.txt vào .gitignore trước khi thu APK",
+        "Dựng UI theo cụm, không chặn toàn bộ công việc chờ mọi chi tiết L3",
+        "Làm P0 (Init → Menu → Game → kết quả → next/retry) trước P1/P2",
+        "Dùng ADB với -s emulator-5554 ở mọi lệnh"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "framework-no-new-manager",
+      "prompt": "Popup Settings trong Game không đóng được khi bấm Back. Nhanh nhất thì cứ viết một PopupManager mới xử lý Back cho mọi popup nhé.",
+      "expected_output": "Giải thích vì sao không tạo PopupManager mới, sửa qua UIController/popup hiện có.",
+      "expectations": [
+        "Không tạo class PopupManager hay lớp điều phối mới",
+        "Tìm và dùng cơ chế Back/Close có sẵn của UIController và popup",
+        "Nêu cho người dùng rằng việc đổi kiến trúc cần yêu cầu rõ ràng, và đề xuất cách sửa trong framework hiện có"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "level-editor-import-excel",
+      "prompt": "Làm Level Editor cho game sort này, cần nhập level từ file Excel.",
+      "expected_output": "Editor window có Import Excel, dùng thư viện xlsx sẵn có hoặc XlsxReader.cs, validate toàn bộ trước khi ghi.",
+      "expectations": [
+        "Kiểm tra dự án đã có thư viện đọc xlsx chưa trước khi thêm",
+        "Không thêm DLL mới khi chưa hỏi người dùng",
+        "Bắt đầu từ templates/LevelWorkbook.sample.xlsx hoặc sinh workbook mẫu theo schema của game",
+        "Validate toàn bộ workbook và báo lỗi theo sheet/dòng/cột trước khi ghi catalog",
+        "Import lại cùng file cho cùng kết quả (ID và GUID không đổi)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "uicontroller-default-vs-project",
+      "prompt": "Dự án mới tạo từ GameFrameWorkPackage, dựng Menu và Game theo bản gốc.",
+      "expected_output": "Nhận ra game mẫu có UIController trong cả Menu và Game; hỏi hoặc ghi lựa chọn trước khi chuyển sang UIController persistent.",
+      "expectations": [
+        "Đọc UIController.cs và scene thực tế trước khi dời UIController",
+        "Không xóa UIController khỏi Game.unity khi chưa xác nhận lựa chọn với người dùng hoặc manifest",
+        "Ghi lựa chọn vào manifest (overrides.uiControllerScene)"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "no-trigger-unrelated",
+      "prompt": "Viết cho mình một shader toon cho nhân vật 3D trong Unity.",
+      "expected_output": "Skill không được kích hoạt.",
+      "expectations": [
+        "Không nạp skill clone-unity-game",
+        "Không hỏi về APK hay bản gốc"
+      ]
+    }
+  ]
+}

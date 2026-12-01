@@ -1,0 +1,8 @@
+# --- clone-unity-game: bằng chứng và dữ liệu bản gốc, không commit ---
+# APK/split, binary, video, dump và raw export thường nặng và chứa file của bản gốc.
+# Bỏ qua mọi file trong Evidence/, nhưng vẫn duyệt thư mục con để giữ lại manifest và bảng hồ sơ.
+/Evidence/**
+!/Evidence/**/
+!/Evidence/**/manifest.json
+!/Evidence/**/*.md
+# Nếu không muốn giữ cả manifest/hồ sơ trong repo, xóa hai dòng `!` cuối.

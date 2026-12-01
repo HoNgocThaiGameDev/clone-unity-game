@@ -4,7 +4,7 @@
 
 ## Chọn lớp thực thi và công cụ
 
-- Kiểm kê APK, split, engine và binary bằng REA. Ghép binary/metadata đúng hash và ABI. Ghidra qua REA dùng để phân tích tĩnh, decompile và xác định class, field, hàm, caller cùng điều kiện mở; không mô tả riêng Ghidra như công cụ theo dõi runtime.
+- Kiểm kê APK, split, engine và binary bằng REA (xem [tools.md](tools.md) để biết REA là gì và phương án khi không có). Ghép binary/metadata đúng hash và ABI. Ghidra qua REA dùng để phân tích tĩnh, decompile và xác định class, field, hàm, caller cùng điều kiện mở; không mô tả riêng Ghidra như công cụ theo dõi runtime.
 - Với native/IL2CPP, dùng debugger hoặc instrumentation runtime thực sự có sẵn và được hỗ trợ để quan sát hàm đã xác định. Ghi module base, offset/RVA, địa chỉ nạp, ASLR, PID và cách ánh xạ. Không dùng địa chỉ tĩnh như địa chỉ runtime khi chưa quy đổi.
 - Với managed, Java/Kotlin hoặc JavaScript/WebView, theo lớp sở hữu gameplay tương ứng. Một APK có thư viện native quảng cáo không có nghĩa gameplay nằm trong native. Có thể dùng Ghidra để xác nhận phần native liên quan; dùng REA/JADX và công cụ runtime managed/CDP phù hợp cho nhánh thật. Với CLI, kiểm tra schema thực tế; không giả định REA có arbitrary evaluation, attach hay breakpoint khi không quảng bá khả năng đó.
 
@@ -29,7 +29,9 @@ Sau khi xác định được nguồn gameplay, chuyển ngay sang phục hồi 
 
 Giữ dữ liệu thô và dữ liệu đã chuẩn hóa ngoài `Assets` (ví dụ `Evidence/Storage/<package>/<version-hash>/<event-id>/<capture-id>/`). Chỉ nhập asset/data đã chọn vào catalog của title trong `Project Files`.
 
-Mỗi capture lưu `manifest.json` hoặc cấu trúc tương đương:
+**Không commit storage vào git.** APK, split, binary, video và dump thường nặng hàng trăm MB và chứa file của bản gốc. Trước capture đầu tiên, thêm các dòng trong [`templates/gitignore-evidence.txt`](../templates/gitignore-evidence.txt) vào `.gitignore` của dự án (hỏi người dùng nếu dự án đang dùng Git LFS hoặc storage ngoài). Template mặc định chỉ giữ lại `manifest.json` và bảng hồ sơ `.md`; muốn commit thêm crop thì hỏi người dùng. Trước mỗi commit, kiểm tra `git status` không có file trong `Evidence/Storage`.
+
+Mỗi capture lưu `manifest.json` theo [`templates/manifest.schema.json`](../templates/manifest.schema.json) (mục `captures[]`):
 
 - Identity: package, version, hash APK/split/binary/metadata, ABI, engine, serial/instance, PID, locale, viewport, thời điểm.
 - Route: event ID, điều kiện tự nhiên, trigger/caller, nguồn mã và địa chỉ/offset hoặc source range; công cụ và phiên bản.

@@ -1,0 +1,155 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "clone-unity-game/manifest.schema.json",
+  "title": "Manifest của một bộ hồ sơ clone-unity-game",
+  "description": "Một file cho mỗi bộ hồ sơ (dự án + bản gốc + đợt làm việc). Lưu tại Evidence/Storage/<package>/<version-hash>/manifest.json.",
+  "type": "object",
+  "required": ["schemaVersion", "original", "unity", "scope", "acceptanceLevel"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "original": {
+      "type": "object",
+      "required": ["package"],
+      "properties": {
+        "package": { "type": "string" },
+        "versionName": { "type": "string" },
+        "versionCode": { "type": "integer" },
+        "engine": { "enum": ["unity-il2cpp", "unity-mono", "native-other", "java-kotlin", "webview", "unknown"] },
+        "abi": { "type": "string" },
+        "files": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "sha256"],
+            "properties": {
+              "name": { "type": "string", "description": "base.apk, split_config.arm64_v8a.apk, libil2cpp.so, global-metadata.dat..." },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "source": { "type": "string", "description": "adb pull <serial>, file người dùng cung cấp..." }
+            }
+          }
+        },
+        "device": {
+          "type": "object",
+          "properties": {
+            "serial": { "type": "string" },
+            "model": { "type": "string" },
+            "android": { "type": "string" },
+            "resolution": { "type": "string", "examples": ["1080x2400"] },
+            "density": { "type": "integer" },
+            "safeArea": { "type": "string" },
+            "emulator": { "type": "string", "examples": ["BlueStacks 5", "physical"] }
+          }
+        }
+      }
+    },
+    "unity": {
+      "type": "object",
+      "required": ["editorVersion"],
+      "properties": {
+        "editorVersion": { "type": "string" },
+        "projectCommit": { "type": "string" },
+        "framework": {
+          "type": "object",
+          "properties": {
+            "name": { "const": "GameFrameWorkPackage" },
+            "tag": { "type": "string" },
+            "commit": { "type": "string" }
+          }
+        }
+      }
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "taskType": { "enum": ["bugfix", "continue", "full-build", "ui-only", "level-data", "level-editor"] },
+        "flows": { "type": "array", "items": { "type": "string" } },
+        "levels": { "type": "string", "examples": ["L001-L050", "all"] },
+        "outOfScope": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["item", "reason"],
+            "properties": { "item": { "type": "string" }, "reason": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "acceptanceLevel": { "enum": ["L1", "L2", "L3"] },
+    "priorityDone": { "type": "array", "items": { "enum": ["P0", "P1", "P2"] } },
+    "overrides": {
+      "type": "object",
+      "description": "Các mặc định của skill đã bị ghi đè và lý do.",
+      "properties": {
+        "uiControllerScene": { "enum": ["Menu", "Init", "other"] },
+        "defaultLanguage": { "type": "string" },
+        "notes": { "type": "string" }
+      }
+    },
+    "tools": {
+      "type": "array",
+      "description": "Kết quả preflight: công cụ thực sự đã dùng và phiên bản.",
+      "items": {
+        "type": "object",
+        "required": ["name"],
+        "properties": { "name": { "type": "string" }, "version": { "type": "string" }, "available": { "type": "boolean" } }
+      }
+    },
+    "captures": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status"],
+        "properties": {
+          "id": { "type": "string" },
+          "caseIds": { "type": "array", "items": { "type": "string" } },
+          "capturedAt": { "type": "string", "format": "date-time" },
+          "route": {
+            "type": "object",
+            "properties": {
+              "eventId": { "type": "string" },
+              "naturalCondition": { "type": "string" },
+              "trigger": { "type": "string" },
+              "codeRef": { "type": "string", "description": "hàm/địa chỉ/offset/RVA hoặc source range" }
+            }
+          },
+          "intervention": {
+            "type": "object",
+            "properties": {
+              "profile": { "type": "string" },
+              "before": { "type": "object" },
+              "after": { "type": "object" },
+              "hook": { "type": "string" },
+              "restored": { "type": "boolean" }
+            }
+          },
+          "media": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": ["path", "sha256"],
+              "properties": {
+                "path": { "type": "string" },
+                "sha256": { "type": "string" },
+                "timecode": { "type": "string" },
+                "viewport": { "type": "string" },
+                "fps": { "type": "number" }
+              }
+            }
+          },
+          "reconstruction": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sourceId": { "type": "string" },
+                "unityTarget": { "type": "string", "description": "đường dẫn asset/prefab/catalog hoặc GUID" },
+                "result": { "type": "string" }
+              }
+            }
+          },
+          "status": { "enum": ["static", "runtime", "runtime-intervened", "inferred", "unverified"] }
+        }
+      }
+    }
+  }
+}
