@@ -1,0 +1,4 @@
+interface:
+  display_name: "Clone Unity Game"
+  short_description: "Dựng đủ UI theo bản gốc, sau đó nối gameplay Unity"
+  default_prompt: "Dùng $clone-unity-game để dựng và kiểm tra toàn bộ UI theo bản Android của dự án trước, rồi triển khai gameplay và nối vào UI đã dựng."
